@@ -5,7 +5,7 @@ public class TodoApp {
     public static void main(String[] args) {
         TodoList list = new TodoList();
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Simple Todo CLI. Commands: add <task>, remove <index>, list, exit");
+        System.out.println("Simple Todo CLI. Commands: add <task>, remove <index>, list, clear, done <index>, search <text>, exit");
         while (true) {
             System.out.print("> ");
             if (!scanner.hasNextLine()) break;
@@ -42,12 +42,34 @@ public class TodoApp {
                     }
                     if (all.isEmpty()) System.out.println("(empty)");
                     break;
+                case "clear":
+                    System.out.println(list.clear() ? "List cleared" : "List is already empty");
+                    break;
+                case "done":
+                    if (parts.length > 1) {
+                        try {
+                            int index = Integer.parseInt(parts[1]);
+                            System.out.println(list.done(index) ? "Task completed." : "Invalid index or already completed.");
+                        } catch (NumberFormatException e) {
+                            System.out.println("Invalid index.");
+                        }
+                    } else {
+                        System.out.println("Usage: done <index>");
+                    }
+                    break;
+                case "search":
+                    if (parts.length > 1) {
+                        list.search(parts[1]);
+                    } else {
+                        System.out.println("Usage: search <text>");
+                    }
+                    break;
                 case "exit":
                     System.out.println("Bye!");
                     scanner.close();
                     return;
                 default:
-                    System.out.println("Unknown command. Commands: add, remove, list, exit");
+                    System.out.println("Unknown command. Commands: add, remove, list, clear, done, search, exit");
             }
         }
     }
